@@ -1,0 +1,39 @@
+# craft-ui-widgets of craft-libs (see README.md here for what Sutra Motion changes), used through [patch] in the
+# workspace manifest. Its tests stay in craft-libs.
+[package]
+name = "craft-ui-widgets"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/storytold/craft-libs"
+rust-version = "1.95"
+description = "Components of the craft UI library: buttons, choices, fields, lists, menus, pickers, tabs, tables and bars"
+publish = false
+
+[workspace]
+
+[lib]
+test = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+suite = ["testing", "craft-ui-contract/suite"]
+default = []
+testing = ["craft-ui-contract/testing"]
+
+[dependencies]
+craft-ui-contract = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa" }
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa", features = ["egui"] }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa" }
+craft-ui-macros = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa" }
+egui = { version = "0.37", default-features = false }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa" }
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa", features = ["collate"] }
+smallvec = "1"
+serde = { version = "1", features = ["derive"] }
+craft-svg = { git = "https://github.com/storytold/craft-libs", rev = "52b9746cbc2f5e2952f63bedda247643cd0614fa", features = ["draw"] }
+log = "0.4"
+unicode-segmentation = "1.13"

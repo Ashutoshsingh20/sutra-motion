@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: packaging/macos/package.sh substitutes @VERSION@ (full, e.g. 0.2.0-rc.1),
+     @SHORT_VERSION@ (numeric X.Y.Z) and @BUILD_SHA@. -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <!-- UI translations are embedded in Rust; declare them for AppKit's system dialogs (open and
+       save panels, overwrite confirmation). Keep in sync with the interface languages. -->
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>bs</string>
+    <string>cs</string>
+    <string>de</string>
+    <string>es</string>
+    <string>fr</string>
+    <string>hi</string>
+    <string>id</string>
+    <string>it</string>
+    <string>ja</string>
+    <string>ko</string>
+    <string>pl</string>
+    <string>pt-BR</string>
+    <string>ru</string>
+    <string>sv</string>
+    <string>tr</string>
+    <string>uk</string>
+    <string>zh-Hans</string>
+    <string>zh-Hant</string>
+  </array>
+  <key>CFBundleDisplayName</key>
+  <string>Sutra Motion</string>
+  <key>CFBundleName</key>
+  <string>Sutra Motion</string>
+  <key>CFBundleExecutable</key>
+  <string>Sutra Motion</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.sutramotion.app</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleSignature</key>
+  <string>????</string>
+  <key>CFBundleShortVersionString</key>
+  <string>@SHORT_VERSION@</string>
+  <key>CFBundleVersion</key>
+  <string>@SHORT_VERSION@</string>
+  <!-- The exact version and commit of the build, under the keys the nightly tools know. -->
+  <key>FilmCraftVersion</key>
+  <string>@VERSION@</string>
+  <key>FilmCraftBuildCommit</key>
+  <string>@BUILD_SHA@</string>
+  <key>CFBundleIconFile</key>
+  <string>SutraMotion</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.video</string>
+  <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. -->
+  <key>LSMinimumSystemVersion</key>
+  <string>14.0</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSSupportsAutomaticGraphicsSwitching</key>
+  <true/>
+  <key>NSRequiresAquaSystemAppearance</key>
+  <false/>
+  <!-- What macOS shows when it asks for each permission. Without the string macOS ends the app (camera)
+       or gives it no input (microphone). Screen recording has no string of its own: macOS asks in its own
+       words, and the choice is in System Settings, Privacy & Security, Screen & System Audio Recording. -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Sutra Motion records your microphone when you record a voice-over, or a screen recording with your voice. It never records on its own, and the sound stays on this Mac.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Sutra Motion uses your camera when you add yourself to a screen recording. It never turns the camera on by itself, and the video stays on this Mac.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Sutra Motion records the sound your Mac plays when you include it in a screen recording. The sound stays on this Mac.</string>
+  <key>NSHumanReadableCopyright</key>
+  <string>© 2026 the Sutra Motion contributors. Based on FilmCraft by the ArtCraft Team and contributors, MIT OR Apache-2.0.</string>
+
+  <!-- Finder opens a project by these claims; a declared type alone is not enough. FilmCraft's projects open too, but
+       an installed FilmCraft stays their owner. -->
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>Sutra Motion Project</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSHandlerRank</key>
+      <string>Owner</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>com.sutramotion.project</string>
+      </array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>FilmCraft Project</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSHandlerRank</key>
+      <string>Alternate</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>ai.storyteller.filmcraft.project</string>
+      </array>
+    </dict>
+  </array>
+
+  <!-- The app's own format. -->
+  <key>UTExportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key>
+      <string>com.sutramotion.project</string>
+      <key>UTTypeDescription</key>
+      <string>Sutra Motion Project</string>
+      <key>UTTypeConformsTo</key>
+      <array>
+        <string>public.data</string>
+        <string>public.json</string>
+      </array>
+      <key>UTTypeIconFile</key>
+      <string>SutraMotion</string>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key>
+        <array><string>sutramotion</string></array>
+        <key>public.mime-type</key>
+        <array><string>application/x-sutramotion</string></array>
+      </dict>
+    </dict>
+  </array>
+
+  <!-- FilmCraft's format, declared here for Macs without FilmCraft. -->
+  <key>UTImportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key>
+      <string>ai.storyteller.filmcraft.project</string>
+      <key>UTTypeDescription</key>
+      <string>FilmCraft Project</string>
+      <key>UTTypeConformsTo</key>
+      <array>
+        <string>public.data</string>
+        <string>public.json</string>
+      </array>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key>
+        <array><string>fcproj</string></array>
+        <key>public.mime-type</key>
+        <array><string>application/x-filmcraft</string></array>
+      </dict>
+    </dict>
+  </array>
+
+</dict>
+</plist>

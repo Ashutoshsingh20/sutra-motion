@@ -1,0 +1,32 @@
+name: Something broke
+description: Tell what went wrong in Sutra Motion.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A short description helps, even if it happened only once. One problem per report, please.
+        For security problems, follow SECURITY.md instead of posting details here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do before it happened?
+      placeholder: |
+        1. Open a project.
+        2. Drag a clip onto the timeline.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Your Mac and the app
+      description: Choose Help, System Info, Copy in the app and paste it here. Or name your Mac, its macOS and the version of the app.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot, log, or a small sample
+      description: Leave out passwords, private folder names and footage you may not share.

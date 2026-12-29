@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for the plug-in helper only. The app itself keeps the strict
+     ones of entitlements.plist: other makers' code is never loaded into it. The helper has no
+     microphone and no camera. -->
+<plist version="1.0">
+<dict>
+  <!-- VST3 and OpenFX plug-ins are signed by their makers, or not at all; library validation only
+       lets in code of Apple and of our own team. -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <!-- Plug-ins that compile their processing while they run, or that unpack themselves (common copy
+       protection), need memory that is both written and run. -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+</dict>
+</plist>

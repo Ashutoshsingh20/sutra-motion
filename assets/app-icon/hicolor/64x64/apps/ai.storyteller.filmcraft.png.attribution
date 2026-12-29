@@ -1,0 +1,8 @@
+asset:        ai.storyteller.filmcraft.png
+title:        Sutra Motion app icon, Linux hicolor theme 64 px
+author:       Sutra Motion contributors
+source:       original work
+license:      MIT OR Apache-2.0
+license-file: assets/app-icon/LICENSE.txt
+added:        2026-12-26 by Claude (agent) for the Sutra Motion project
+notes:        Drawn by code: packaging/icons.py holds the geometry and writes this file. Not derived from FilmCraft's icon or any other artwork.

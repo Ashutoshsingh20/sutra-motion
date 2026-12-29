@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for Sutra Motion. Deliberately minimal: the app loads no unsigned
+     code, needs no JIT, and is not sandboxed (it opens files by path, from the command line and
+     drag-and-drop). Add exceptions here only with a reason in a comment. Screen recording needs no
+     entitlement: the user allows it in System Settings. -->
+<plist version="1.0">
+<dict>
+  <!-- Voice-over and screen recording read the microphone; the hardened runtime blocks audio input
+       without this (Info.plist.in carries the matching NSMicrophoneUsageDescription). -->
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+  <!-- Screen recordings can include the camera (NSCameraUsageDescription). -->
+  <key>com.apple.security.device.camera</key>
+  <true/>
+</dict>
+</plist>

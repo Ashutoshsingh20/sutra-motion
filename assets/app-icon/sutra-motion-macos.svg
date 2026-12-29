@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Sutra Motion</title>
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="#11100e"/>
+  <rect x="242" y="242" width="439" height="77" fill="#f1e7d3"/>
+  <rect x="242" y="242" width="77" height="308" fill="#f1e7d3"/>
+  <rect x="242" y="473" width="539" height="77" fill="#f1e7d3"/>
+  <rect x="704" y="473" width="77" height="308" fill="#f1e7d3"/>
+  <rect x="242" y="704" width="539" height="77" fill="#f1e7d3"/>
+  <rect x="242" y="627" width="77" height="154" fill="#f1e7d3"/>
+  <rect x="704" y="242" width="77" height="154" fill="#b5452c"/>
+</svg>
